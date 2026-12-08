@@ -1,19 +1,17 @@
-# CS 215: Introduction to Data Science
+# CS 215 — Introduction to Data Science
 
-This website contains my work and projects for CS 215.
+This repository contains my work for CS 215 at Whitman College.
 
-## Final Project Ideas
+## Final Project
 
-For my final project, I am working with my partner, Aerith.
+### Two People, Two Wrapped Worlds
 
-We want to compare our personal Spotify listening histories and explore how similar or different our listening habits are.
+For my final project, Aerith and I compare our personal Spotify listening histories to understand not only **what** we listen to, but **how** we listen.
 
-Some questions we are interested in:
-
-- How similar are the artists and genres we listen to?
-- Do we listen to music at similar times of the day?
-- How have our music tastes changed over time?
-- Are there periods where our listening habits become more similar or more different?
-- Do we replay songs and artists in similar ways?
-
-We plan to use our Spotify listening history as our main dataset and may combine it with additional Spotify or music metadata.
+We analyze:
+- artist and track overlap
+- time-of-day listening patterns
+- exploration vs. repetition
+- monthly changes in artist dominance
+- similarity over time
+- PCA of monthly listening behavior
