@@ -305,3 +305,14 @@ https://budllaa.github.io/cs215/final-project/
 ### Final takeaway
 
 **Spotify Wrapped tells us what we listened to. We wanted to understand how we listen.**
+
+## AI and Development Assistance
+
+We used AI tools as part of the development process.
+
+ChatGPT was used primarily for debugging and helping us organize parts of the analysis (not the analysis itself).
+
+Claude Code was used to help develop the front-end presentation of the project website, especially the HTML, CSS, JavaScript structure, animations, responsive layout, and interactive data visualizations in the page itself outside of Colab.
+
+All project findings, methodological choices, statistics, and interpretations were checked against our notebook and processed Spotify dataset before publication. We also reviewed and tested the final website ourselves.
+
