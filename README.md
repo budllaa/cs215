@@ -1,4 +1,4 @@
-# CS 215 — Introduction to Data Science
+# CS 215 - Introduction to Data Science
 
 This repository contains my work for CS 215 at Whitman College.
 
