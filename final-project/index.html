@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two People, Two Wrapped Worlds</title>
+  <meta name="description" content="A CS 215 data story comparing two Spotify listening histories: not only what we listen to, but how we listen.">
+  <meta name="theme-color" content="#10131f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310131f'/%3E%3Ccircle cx='12' cy='16' r='7' fill='none' stroke='%2361a5ff' stroke-width='2'/%3E%3Ccircle cx='20' cy='16' r='9' fill='none' stroke='%23ff6b5f' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#scale">Skip to the story</a>
+
+  <!-- The melodic thread: one SVG line that changes shape as the story moves -->
+  <svg class="thread" id="thread" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="thread-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+        <stop offset="0" stop-color="#61a5ff"/>
+        <stop offset="0.34" stop-color="#b78cff"/>
+        <stop offset="0.52" stop-color="#62d6b5"/>
+        <stop offset="0.7" stop-color="#f7f1e8"/>
+        <stop offset="1" stop-color="#ff6b5f"/>
+      </linearGradient>
+    </defs>
+    <path class="thread-halo" id="thread-halo"/>
+    <path class="thread-line" id="thread-line"/>
+  </svg>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="rail" aria-label="Sections">
+    <ol>
+      <li><a href="#wrapped" data-rail="wrapped"><span>01</span><em>Our Wrapped</em></a></li>
+      <li><a href="#atlas" data-rail="atlas"><span>02</span><em>Artist Atlas</em></a></li>
+      <li><a href="#clocks" data-rail="clocks"><span>03</span><em>Listening clocks</em></a></li>
+      <li><a href="#behavior" data-rail="behavior"><span>04</span><em>Explorer or repeater</em></a></li>
+      <li><a href="#eras" data-rail="eras"><span>05</span><em>Our eras</em></a></li>
+      <li><a href="#similarity" data-rail="similarity"><span>06</span><em>Do we converge?</em></a></li>
+      <li><a href="#pca" data-rail="pca"><span>07</span><em>PCA</em></a></li>
+      <li><a href="#limits" data-rail="limits"><span>08</span><em>Limits</em></a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================== HERO ============================== -->
+  <header class="hero" id="top" data-thread="hero">
+    <div class="hero-sticky">
+      <div class="hero-orbs" aria-hidden="true">
+        <div class="orb orb-aerith"><canvas></canvas><span class="orb-name">Aerith</span></div>
+        <div class="orb orb-ajsel"><canvas></canvas><span class="orb-name">Ajsel</span></div>
+        <p class="orb-key">each point inside = 100 meaningful plays</p>
+      </div>
+
+      <div class="hero-type">
+        <p class="kicker">CS 215 · Final Project · Whitman College</p>
+        <h1 class="hero-title">
+          <span class="ln">Two people.</span>
+          <span class="ln">Two <i>Wrapped</i></span>
+          <span class="ln">worlds.</span>
+        </h1>
+        <div class="hero-copy">
+          <p>Spotify Wrapped tells us <em>what</em> we listened to.<br>We wanted to understand <em>how</em> we listen.</p>
+          <p class="byline"><span class="c-aj">Ajsel Budlla</span> <span class="plus">+</span> <span class="c-ae">Aerith</span></p>
+        </div>
+      </div>
+      <p class="scroll-cue" aria-hidden="true">scroll <span></span></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================== SCALE ============================== -->
+    <section class="scale" id="scale" data-thread="scale" aria-labelledby="scale-h">
+      <div class="scale-grid">
+        <p class="coord">§ 00 — the archive</p>
+        <h2 id="scale-h" class="scale-number"><span class="count" data-count="18314">18,314</span><span class="sr-only"> meaningful listening events</span></h2>
+        <p class="scale-label" aria-hidden="true">meaningful listening events</p>
+        <p class="scale-strip">
+          <span>2 people</span><span>8 complete shared months</span><span>1,191 artists</span><span>3,795 tracks</span>
+        </p>
+        <div class="scale-fair">
+          <p>Our histories were not the same size. Over the same months, Ajsel logged
+          <b class="c-aj">13,050</b> meaningful plays and Aerith logged <b class="c-ae">5,264</b>,
+          about two and a half times fewer.</p>
+          <figure class="fair-bars" aria-label="Meaningful plays: Ajsel 13,050, Aerith 5,264">
+            <div class="fair-bar aj" style="--w:1"><span>Ajsel · 13,050</span></div>
+            <div class="fair-bar ae" style="--w:0.4034"><span>Aerith · 5,264</span></div>
+          </figure>
+          <p>Comparing raw totals would only measure whose export was bigger. So for every direct
+          comparison we use the same complete window, <b>April–November 2026</b>, and rely on
+          <b>shares</b> and other normalized measures.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 01 WRAPPED ============================== -->
+    <section class="wrapped" id="wrapped" data-thread="wrapped" aria-labelledby="wrapped-h">
+      <header class="sec-head">
+        <p class="kicker">01 / Our Wrapped</p>
+        <h2 id="wrapped-h" class="display">Same months.<br><span class="indent">Very different worlds.</span></h2>
+      </header>
+
+      <div class="worlds">
+        <article class="world world-ae" aria-label="Aerith's listening, April to November 2026">
+          <div class="territory" style="--size:0.69" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="who c-ae">Aerith</p>
+          <p class="big-num"><span class="count" data-count="263">263</span><small>hours listened</small></p>
+          <dl class="facts">
+            <div><dt>meaningful plays</dt><dd>5,264</dd></div>
+            <div><dt>unique artists</dt><dd>417</dd></div>
+            <div><dt>unique tracks</dt><dd>996</dd></div>
+            <div><dt>peak hour</dt><dd>14:00</dd></div>
+            <div><dt>biggest month</dt><dd>June</dd></div>
+          </dl>
+          <p class="place"><small>top artist</small><span>greek</span></p>
+          <p class="place track"><small>top track</small><span>“2:35 AM”</span><em>greek</em></p>
+        </article>
+
+        <article class="world world-aj" aria-label="Ajsel's listening, April to November 2026">
+          <div class="territory" style="--size:1" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="who c-aj">Ajsel</p>
+          <p class="big-num"><span class="count" data-count="550">550</span><small>hours listened</small></p>
+          <dl class="facts">
+            <div><dt>meaningful plays</dt><dd>13,050</dd></div>
+            <div><dt>unique artists</dt><dd>880</dd></div>
+            <div><dt>unique tracks</dt><dd>2,935</dd></div>
+            <div><dt>peak hour</dt><dd>08:00</dd></div>
+            <div><dt>biggest month</dt><dd>October</dd></div>
+          </dl>
+          <p class="place"><small>top artist</small><span>Drake</span></p>
+          <p class="place track"><small>top track</small><span>“F o r C e r t a i n”</span><em>PARTYNEXTDOOR</em></p>
+        </article>
+      </div>
+      <p class="margin-note">Territory area is proportional to hours listened. Top artist and top track are by total listening minutes, April–November 2026, Pacific Time.</p>
+    </section>
+
+    <!-- ============================== 02 ATLAS ============================== -->
+    <section class="chapter atlas-chapter" id="atlas" data-thread="atlas" aria-labelledby="atlas-h">
+      <header class="sec-head wide">
+        <p class="kicker">02 / Where we meet</p>
+        <h2 id="atlas-h" class="display">We share a map.<br><span class="indent">We don't live in the same neighborhoods.</span></h2>
+      </header>
+
+      <div class="scrolly" data-viz="atlas">
+        <figure class="scrolly-graphic atlas-graphic">
+          <div class="atlas-filters" role="group" aria-label="Filter the atlas by territory">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="Aerith" aria-pressed="false">Aerith</button>
+            <button type="button" data-filter="Shared" aria-pressed="false">Shared</button>
+            <button type="button" data-filter="Ajsel" aria-pressed="false">Ajsel</button>
+          </div>
+          <div class="viz" id="atlas-viz"></div>
+          <figcaption class="sr-only">The Artist Atlas: the 90 artists with the largest combined listening share. Horizontal position runs from artists characteristic of Aerith (left) through shared artists (middle) to artists characteristic of Ajsel (right). Vertical position is the month when the artist was most active, April at the bottom and November at the top. Bubble size is combined listening share. Use the arrow keys while the map is focused to move between artists.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step" data-step="0"><p>Every artist we played can be placed somewhere <b>between our two listening worlds</b>.</p><p class="small">Left to right: whose listening the artist is more characteristic of. Bottom to top: when, between April and November, the artist was most active.</p></div>
+          <div class="step" data-step="1"><p>On the left is <b class="c-ae">Aerith's territory</b>: artists who take up a much larger share of Aerith's listening than Ajsel's.</p></div>
+          <div class="step" data-step="2"><p>On the right is <b class="c-aj">Ajsel's territory</b>.</p></div>
+          <div class="step" data-step="3"><p>Between them is a narrow <b class="c-sh">shared middle</b>, where an artist holds a similar share of both histories.</p><p class="small">An artist counts as shared when its affinity score sits between −0.35 and +0.35.</p></div>
+          <div class="step" data-step="4"><p>Now the artists. The largest bubbles arrive first; size is combined listening share.</p><p class="small">Of the 90 artists on this map, <b class="c-ae">37</b> fall in Aerith's territory, <b class="c-aj">48</b> in Ajsel's, and only <b class="c-sh">5</b> in the middle.</p></div>
+          <div class="step" data-step="5"><p class="stat-line"><span class="stat c-vi">0.039</span></p><p>That is the <b>cosine similarity</b> of our complete artist distributions. A value near <b>1</b> would mean almost identical listening. Ours sits close to <b>zero</b>.</p><p class="small">Put another way, only 8.8% of our listening time overlaps when we compare artist shares directly.</p></div>
+          <div class="step" data-step="6"><p class="stat-line"><span class="stat c-sh">106</span></p><p>We are not strangers: <b>106 artists</b> appear somewhere in both histories. The highlighted bubbles are the ones big enough to make this map.</p></div>
+          <div class="step" data-step="7"><p class="stat-line"><span class="stat">2</span></p><p>But only two artists appear in <b>both</b> of our top-20 lists: <b>Ariana Grande</b> and <b>Lizzy McAlpine</b>.</p><p class="small">Even Ariana Grande sits inside Ajsel's territory: 3.5% of Ajsel's listening versus 1.1% of Aerith's.</p></div>
+          <div class="step step-last" data-step="8"><p>The map is yours. Hover, tap, or focus it and use the arrow keys to explore every artist.</p><p class="small">Bubbles are nudged apart slightly so none overlap; exact values are in each tooltip. The faint contours trace where listening weight clusters on the map and are a visual aid, not an extra measurement.</p></div>
+        </div>
+      </div>
+
+      <div class="after-text narrow">
+        <p>The key result is not that we have zero overlap. It is that <b>overlap exists inside two very different weighted listening profiles</b>. This is not a genre map. It is a map of our relationship to the artists.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 03 CLOCKS ============================== -->
+    <section class="chapter clocks-chapter" id="clocks" data-thread="clocks" aria-labelledby="clocks-h">
+      <header class="sec-head right">
+        <p class="kicker">03 / When music happens</p>
+        <h2 id="clocks-h" class="display">We don't listen<br>at the same time.</h2>
+      </header>
+
+      <div class="scrolly" data-viz="clocks" data-side="right">
+        <figure class="scrolly-graphic clocks-graphic">
+          <div class="viz" id="clocks-viz"></div>
+          <p class="clock-readout" id="clock-readout" aria-hidden="true"></p>
+          <figcaption class="sr-only">Two radial listening clocks showing the share of each person's listening time in each hour of the day, Pacific Time. Aerith's peak is 14:00 with 10.1 percent; Ajsel's peak is 08:00 with 8.1 percent.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step" data-step="0"><p>Each clock is one day, midnight at the top. The further a ray reaches, the bigger that hour's share of the person's listening.</p><p class="small">Both clocks use the same scale. Keep scrolling to move through the day.</p></div>
+          <div class="step" data-step="1"><p>Between midnight and 6 AM, Ajsel is often still listening: <b class="c-aj" data-bind="night.Ajsel">22%</b> of Ajsel's listening time. For Aerith, those hours are almost silent: <b class="c-ae" data-bind="night.Aerith">1%</b>.</p></div>
+          <div class="step" data-step="2"><p><b class="c-aj">Ajsel's</b> listening is strongest in the morning. The single biggest hour is <b>8 AM</b>, with <b data-bind="peak.Ajsel">8.1%</b> of all Ajsel's listening.</p></div>
+          <div class="step" data-step="3"><p><b class="c-ae">Aerith's</b> is strongest in the afternoon. The peak is <b>2 PM</b>, with <b data-bind="peak.Aerith">10.1%</b>, and the whole 1 PM to 7 PM stretch stays high.</p></div>
+          <div class="step step-last" data-step="4"><p>Even with the same favorite artist, a morning listener and an afternoon listener would have very different relationships with music. Hover any hour to compare.</p></div>
+        </div>
+      </div>
+      <p class="margin-note narrow">Spotify records timestamps in UTC. We converted every event to Pacific Time so both histories share one reference frame. That is imperfect when either of us travelled; see the limits section.</p>
+    </section>
+
+    <!-- ============================== 04 BEHAVIOR ============================== -->
+    <section class="chapter behavior-chapter" id="behavior" data-thread="behavior" aria-labelledby="behavior-h">
+      <header class="sec-head">
+        <p class="kicker">04 / Listening behavior</p>
+        <h2 id="behavior-h" class="display">Do we wander through music,<br><span class="indent">or keep returning home?</span></h2>
+      </header>
+
+      <div class="behavior-intro narrow">
+        <p>Counting unique artists is not enough. Someone can sample hundreds of artists once and still spend most of their time on a few favorites. So we asked two questions: how much listening time goes to each person's <b>ten biggest artists</b>, and how <b>evenly</b> is the rest spread?</p>
+      </div>
+
+      <figure class="landscape-figure">
+        <div class="viz" id="landscape-viz"></div>
+        <figcaption class="sr-only">Behavioral landscape. Ajsel: normalized entropy 0.72, top-10 artist share 36 percent. Aerith: normalized entropy 0.68, top-10 artist share 54 percent.</figcaption>
+      </figure>
+
+      <div class="behavior-read">
+        <p class="pull">Aerith returns home more often. <span class="c-ae">54%</span> of Aerith's listening goes to the top ten artists, compared with <span class="c-aj">36%</span> of Ajsel's.</p>
+        <p>The measures do not say exactly the same thing. Aerith actually meets <b>more</b> distinct artists per 100 plays (7.9 vs. 6.7), but a much larger share of Aerith's total time comes back to a small core, led by <b>greek</b>, who alone accounts for a quarter of all of Aerith's listening. That is why we describe a spectrum between exploration and concentration rather than giving either of us a label.</p>
+      </div>
+
+      <div class="technique" aria-labelledby="entropy-h">
+        <p class="tag">New technique</p>
+        <h3 id="entropy-h">Shannon entropy</h3>
+        <div class="technique-body">
+          <p>Entropy measures how <b>evenly listening time is spread</b> across artists. We divide by the largest value possible for each person's number of artists, so it runs from 0 to 1. Closer to <b>1</b> means time is distributed more evenly; lower means more time is concentrated among fewer artists.</p>
+          <p class="small">Ajsel: <b class="c-aj">0.72</b> · Aerith: <b class="c-ae">0.68</b>. We learned it from the <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html" target="_blank" rel="noopener">SciPy entropy documentation</a>.</p>
+        </div>
+        <figure class="barcode-figure">
+          <figcaption>Every artist each of us played, as one strip. Each slice is one artist, sized by share of listening time, biggest first.</figcaption>
+          <div class="viz" id="barcode-viz"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== 05 ERAS ============================== -->
+    <section class="chapter eras-chapter" id="eras" data-thread="eras" aria-labelledby="eras-h">
+      <header class="sec-head right">
+        <p class="kicker">05 / Change over time</p>
+        <h2 id="eras-h" class="display">Wrapped hides the months<br><span class="indent">inside the year.</span></h2>
+      </header>
+
+      <div class="scrolly" data-viz="eras">
+        <figure class="scrolly-graphic eras-graphic">
+          <div class="viz" id="eras-viz"></div>
+          <figcaption class="sr-only">Monthly share of listening time for each person's six biggest artists, April to November 2026, drawn as rivers. River width is the share taken by the six artists; the faint mist around it is everything else.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step" data-step="0"><p>Annual rankings make taste look stable. The monthly view shows something else.</p><p class="small">Each river holds one person's six biggest artists. Band thickness is that artist's share of the month; the faint mist around the river is every other artist.</p></div>
+          <div class="step" data-step="1"><p><b class="c-aj">Ajsel</b> opens April with <b>Don Toliver</b> (13.7% of the month). By July the river is at its widest: <b>GIVĒON</b> and <b>Ariana Grande</b> together take a quarter of the month.</p></div>
+          <div class="step" data-step="2"><p>Then it narrows again. From September on, more than three-quarters of Ajsel's listening sits outside these six artists.</p></div>
+          <div class="step" data-step="3"><p><b class="c-ae">Aerith's</b> river is dominated by one artist. <b>greek</b> swells to <b>54%</b> of October.</p></div>
+          <div class="step" data-step="4"><p>Other artists arrive as eras: <b>Steven Universe</b> appears in August and peaks in September. <b>ATEEZ</b> appears in October and reaches 27% of November.</p></div>
+          <div class="step step-last" data-step="5"><p>Artists rise. Dominate for a period. Fade. Sometimes return. Hover a river to read any month.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 06 SIMILARITY ============================== -->
+    <section class="chapter sim-chapter" id="similarity" data-thread="similarity" aria-labelledby="sim-h">
+      <header class="sec-head">
+        <p class="kicker">06 / Do we converge?</p>
+        <h2 id="sim-h" class="display">Are our worlds<br>moving closer?</h2>
+      </header>
+
+      <div class="scrolly" data-viz="similarity">
+        <figure class="scrolly-graphic sim-graphic">
+          <div class="viz" id="sim-viz"></div>
+          <p class="verdict" aria-hidden="true">Not really.</p>
+          <figcaption class="sr-only">Monthly cosine similarity of our artist distributions: April 0.047, May 0.048, June 0.023, July 0.061, August 0.018, September 0.024, October 0.004, November 0.017.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step" data-step="0"><p>If our tastes were converging, our monthly similarity should climb from April to November.</p></div>
+          <div class="step" data-step="1"><p>We repeated the cosine-similarity calculation for each month separately…</p></div>
+          <div class="step" data-step="2"><p><b class="c-sh">July 2026</b> was our most similar month, at <b>0.061</b>. <b class="c-aj">October</b> was the least similar, at <b>0.004</b>.</p></div>
+          <div class="step" data-step="3"><p>And “most similar” is relative. On the full scale, where 1 means identical listening, every month hugs the floor.</p></div>
+          <div class="step step-last" data-step="4"><p class="big-answer">Not really.</p><p>Similarity rises and falls. Month-to-month changes alternate between up and down, with no steady convergence. Hover a month for its change from the month before.</p></div>
+        </div>
+      </div>
+
+      <div class="technique" aria-labelledby="cos-h">
+        <p class="tag">New technique</p>
+        <h3 id="cos-h">Cosine similarity</h3>
+        <div class="technique-body">
+          <p>Each of us becomes a vector: our share of listening time for every artist in the combined catalog. Cosine similarity compares the <b>direction</b> of those two vectors, so it compares the shape of our artist distributions without raw dataset size dominating the result.</p>
+          <p class="small">Learned from the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html" target="_blank" rel="noopener">scikit-learn cosine similarity documentation</a>. The month-to-month changes use pandas <code>.diff()</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 07 PCA ============================== -->
+    <section class="chapter pca-chapter" id="pca" data-thread="pca" aria-labelledby="pca-h">
+      <header class="sec-head wide">
+        <p class="kicker c-vi">07 / The algorithm's version of us</p>
+        <h2 id="pca-h" class="display">Remove every artist name.<br><span class="indent">We still separate.</span></h2>
+      </header>
+
+      <div class="scrolly" data-viz="pca" data-side="right">
+        <figure class="scrolly-graphic pca-graphic">
+          <div class="viz" id="pca-viz"></div>
+          <div class="loadings" id="pca-loadings" aria-hidden="true"></div>
+          <figcaption class="sr-only">PCA of 16 person-months described only by ten behavioral features. PC1 explains 47 percent of the variation and PC2 23 percent. All eight of Ajsel's months have positive PC1 scores and all eight of Aerith's have negative scores.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step" data-step="0"><p>Sixteen points. Each is one <b>person-month</b>, described only by <b>how</b> it was listened to.</p><p class="small">Morning, afternoon, evening, and late-night shares · weekend share · top-10 artist concentration · top-10 track concentration · artist entropy · unique artists per 100 plays · average play length.</p></div>
+          <div class="step" data-step="1"><p>The PCA <b>never sees an artist name</b>. It never sees a track title. Here is who each point belongs to.</p></div>
+          <div class="step" data-step="2"><p>The first principal component, <b>PC1</b>, captures <b class="c-vi">47%</b> of all the variation in these ten features. Every one of <b class="c-aj">Ajsel's</b> months lands on one side. Every one of <b class="c-ae">Aerith's</b> lands on the other.</p></div>
+          <div class="step" data-step="3"><p><b>PC2</b> adds another <b class="c-vi">23%</b>. It spreads months out by how concentrated they were, but it does not undo the split.</p></div>
+          <div class="step step-last" data-step="4"><p>What drives PC1? Mostly <b>timing</b>: late-night and morning listening on one side; afternoon and weekend listening, longer plays, and more artists per 100 plays on the other.</p><p class="small">The sign of a component is arbitrary; neither side is “better.” Hover a point for its features.</p></div>
+        </div>
+      </div>
+      <div class="technique slim">
+        <p class="tag c-vi">Course technique</p>
+        <h3>Principal Component Analysis</h3>
+        <div class="technique-body">
+          <p>We standardized the ten features, then used PCA to find the two directions that capture the most variation across the sixteen person-months. Reference: <a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html" target="_blank" rel="noopener">scikit-learn PCA documentation</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STATEMENT ============================== -->
+    <section class="statement" id="statement" data-thread="statement" aria-label="Main conclusion">
+      <p class="statement-text">The difference is not only <span>what music we choose.</span><br><b>It is how we listen.</b></p>
+    </section>
+
+    <!-- ============================== 08 LIMITS ============================== -->
+    <section class="limits" id="limits" data-thread="limits" aria-labelledby="limits-h">
+      <p class="kicker mono-muted">08 / Limits of the data</p>
+      <h2 id="limits-h" class="quiet-display">Spotify knows<br>that a song played.</h2>
+      <p class="quiet-display second" aria-hidden="false">It does not know<br>why it mattered.</p>
+
+      <div class="limits-text">
+        <p><b>Our histories were unequal.</b> One export held far more events than the other, so we restricted both to the same complete months and compared shares instead of totals.</p>
+        <p><b>Thirty seconds is our line.</b> We call a play meaningful if it lasted at least 30 seconds. That removes most accidental starts and skips, but it is our methodological choice, not Spotify's official definition of a stream, and it can remove some intentional short listening.</p>
+        <p><b>Pacific Time is a simplification.</b> One shared reference frame makes the clocks comparable, but a song played while travelling is recorded at the Pacific hour, not the local one.</p>
+        <p><b>There are no genres here.</b> The raw export does not include reliable genre information for every artist, so we make no genre claims the data cannot support.</p>
+        <p><b>Behavior is not emotion.</b> The history records that a song played, not what we were feeling, or what memory came with it.</p>
+        <p><b>Two people are not a population.</b> These results describe our two histories and nothing broader.</p>
+        <p><b>Our raw archives stay private.</b> Spotify's account exports contain far more than this project needs. We published only a reduced CSV: listener label, month, hour, weekday, artist, track, and minutes.</p>
+      </div>
+    </section>
+
+    <section class="ending" id="ending" data-thread="ending" aria-label="Closing">
+      <p class="ending-text">Data can map a listening pattern.<br><span>It cannot fully map a person.</span></p>
+    </section>
+
+    <!-- ============================== METHODS ============================== -->
+    <section class="methods" id="methods" data-thread="methods" aria-labelledby="methods-h">
+      <h2 id="methods-h">Methods &amp; sources</h2>
+      <div class="methods-grid">
+        <div>
+          <h3>Data</h3>
+          <p>Personal Spotify account-data exports (“Download your data”). The public processed CSV removes everything we did not need: it keeps only listener, month, hour, weekday, weekend flag, artist, track, and minutes. Timestamps were converted from UTC to Pacific Time.</p>
+          <h3>Comparison window</h3>
+          <p>April–November 2026, the complete months we both have.</p>
+          <h3>Meaningful play rule</h3>
+          <p>At least 30 seconds of playback. This is our project's methodology, not necessarily Spotify's official stream rule.</p>
+          <h3>Artist matching</h3>
+          <p>Artist names were normalized (accents, capitalization, spacing) so variants of one name count once.</p>
+        </div>
+        <div>
+          <h3>New techniques</h3>
+          <p><b>Cosine similarity</b> between artist-share vectors, overall and per month. <b>Normalized Shannon entropy</b> of each person's artist shares.</p>
+          <h3>Course techniques</h3>
+          <p>pandas grouping and aggregation, datetime-derived variables, <code>.merge()</code> and <code>.diff()</code> for monthly comparison, time-series visualization, and <b>PCA</b> on standardized features.</p>
+          <h3>Links</h3>
+          <ul class="links">
+            <li><a href="https://support.spotify.com/us/article/understanding-your-data/" target="_blank" rel="noopener">Spotify: Understanding your data</a></li>
+            <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html" target="_blank" rel="noopener">scikit-learn: cosine similarity</a></li>
+            <li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html" target="_blank" rel="noopener">SciPy: entropy</a></li>
+            <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html" target="_blank" rel="noopener">scikit-learn: PCA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Collaboration</h3>
+          <p>Ajsel and Aerith worked jointly in a shared Colab notebook. We met twice each week for three weeks and both contributed to cleaning, analysis, visualization choices, interpretation, and revision.</p>
+          <h3>Outside resources</h3>
+          <p>ChatGPT was used for debugging, organizing parts of the code, and developing the interactive user-facing visualization. We checked the calculations, outputs, and written interpretations against our data.</p>
+          <h3>Files</h3>
+          <ul class="links">
+            <li><a href="FINAL_Two_People_Two_Wrapped_Worlds.ipynb">Analysis notebook (.ipynb)</a></li>
+            <li><a href="spotify_listening_processed.csv">Processed listening data (.csv)</a></li>
+          </ul>
+          <p class="small">Every chart on this page is computed in your browser from that CSV, using the same steps as the notebook.</p>
+        </div>
+      </div>
+      <footer class="colophon">
+        <p>Two People, Two Wrapped Worlds · Ajsel Budlla &amp; Aerith · CS 215, Whitman College · 2026</p>
+        <p><a href="#top">Back to the beginning ↑</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+  <div class="load-error" id="load-error" hidden>
+    <p>The listening data could not be loaded. If you opened this file directly from your computer, serve the folder instead (for example <code>python -m http.server 8000</code>) and visit <code>http://localhost:8000</code>.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="assets/analysis.js"></script>
+  <script src="assets/artist_atlas.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>
